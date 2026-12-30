@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noorul Huda | AI Student and Python Developer</title>
+  <meta name="description" content="Portfolio of Noorul Huda, BS Artificial Intelligence student at Islamia University (IUB). Python, problem solving and new ideas.">
+
+  <!-- Fonts from Google (if they do not load, the page uses Arial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- COLORS (change them here and the whole site changes) ---------- */
+    :root {
+      color-scheme: dark;
+      --bg: #14111f;         /* page background (deep purple-black) */
+      --ink: #efeaff;        /* main text (soft white) */
+      --muted: #a59bc4;      /* lighter text (greyish purple) */
+      --card: #1f1a30;       /* card background */
+      --line: #3a3156;       /* thin borders */
+      --accent: #a77bff;     /* main color (bright violet) */
+      --accent-dark: #8a57e6;
+      --amber: #ffb84d;      /* second color */
+      --coral: #ff6b8a;      /* third color (pink) */
+      --dark: #0b0814;       /* darkest section background */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Nunito", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    h1, h2, h3 { font-family: "Poppins", Arial, sans-serif; line-height: 1.25; }
+    a { color: var(--accent); }
+
+    /* keyboard focus is clearly visible */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 70px 0; }
+    section h2 { font-size: 2rem; margin-bottom: 10px; }
+    .lead { color: var(--muted); max-width: 620px; margin-bottom: 30px; }
+
+    /* ---------- TOP MENU ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(20, 17, 31, 0.95);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    nav .logo { font-family: "Poppins", Arial, sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--accent); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; }
+    nav ul a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+    nav ul a:hover { color: var(--accent); }
+
+    /* ---------- HERO (top part with name) ---------- */
+    .hero { padding: 90px 0 70px; border-bottom: 6px solid var(--amber); background: radial-gradient(circle at 15% 0%, #35255f 0%, transparent 60%); }
+    .hero h1 { font-size: clamp(2.4rem, 8vw, 4.4rem); font-weight: 700; letter-spacing: -1px; color: var(--accent); }
+    .hero .role { font-family: "Poppins", Arial, sans-serif; font-size: 1.25rem; font-weight: 600; margin-top: 14px; }
+    .hero .uni { color: var(--muted); margin-top: 4px; }
+    .hero .intro { max-width: 600px; margin-top: 22px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 30px;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+      border: 2px solid var(--accent); cursor: pointer; font-family: inherit;
+    }
+    .btn-main { background: var(--accent); color: #14111f; }
+    .btn-main:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-line { background: transparent; color: var(--accent); }
+    .btn-line:hover { background: var(--accent); color: #14111f; }
+
+    /* ---------- ABOUT ---------- */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+    .about p { margin-bottom: 14px; }
+    .facts { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--amber); border-radius: 12px; padding: 22px; }
+    .facts h3 { font-size: 1.1rem; margin-bottom: 10px; }
+    .facts li { list-style: none; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+    .facts li:last-child { border-bottom: none; }
+
+    /* ---------- SKILLS ---------- */
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skills span {
+      background: var(--card); border: 2px solid var(--line);
+      padding: 8px 18px; border-radius: 30px; font-weight: 700; font-size: 0.95rem;
+    }
+    /* every 3 skills have a different color border */
+    .skills span:nth-child(3n+1) { border-color: var(--accent); }
+    .skills span:nth-child(3n+2) { border-color: var(--amber); }
+    .skills span:nth-child(3n+3) { border-color: var(--coral); }
+
+    /* ---------- PROJECTS ---------- */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 0 0 22px; display: flex; flex-direction: column; overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card-top { padding: 22px 24px 18px; color: #fff; }
+    .card-top .icon {
+      display: inline-block; width: 46px; height: 46px; line-height: 46px; text-align: center;
+      background: rgba(255, 255, 255, 0.25); border-radius: 12px;
+      font-family: "Poppins", Arial, sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 12px;
+    }
+    .card-top h3 { font-size: 1.25rem; }
+    .c1 .card-top { background: #6d3fd1; }
+    .c2 .card-top { background: #d6336c; }
+    .c3 .card-top { background: #c47f0a; }
+    .card-body { padding: 18px 24px 0; display: flex; flex-direction: column; flex-grow: 1; }
+    .card-body p { color: var(--muted); font-size: 0.96rem; flex-grow: 1; }
+    .tags { margin: 14px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 2px 12px; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+    .card-body a { font-weight: 700; text-decoration: none; }
+    .card-body a:hover { text-decoration: underline; }
+
+    /* ---------- LEARNING (dark section) ---------- */
+    .dark { background: var(--dark); color: #eceeff; }
+    .dark .lead { color: #aeb2e0; }
+    .dark ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .dark li { border-left: 4px solid var(--amber); padding: 4px 0 4px 16px; }
+    .dark li strong { display: block; font-size: 1.05rem; }
+    .dark li span { color: #aeb2e0; font-size: 0.93rem; }
+
+    /* ---------- GAME ---------- */
+    .game { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; max-width: 560px; }
+    .game .choices { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    #gameResult { font-weight: 700; min-height: 54px; }
+    #gameScore { color: var(--muted); font-size: 0.95rem; }
+
+    /* ---------- CONTACT ---------- */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+    form, .ideas-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+    form h3, .ideas-box h3 { margin-bottom: 4px; font-size: 1.3rem; }
+    form p, .ideas-box p { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
+    label { display: block; font-weight: 700; font-size: 0.9rem; margin-top: 12px; }
+    input, textarea {
+      width: 100%; padding: 11px 12px; margin-top: 5px;
+      border: 1px solid #4a3f6b; border-radius: 8px;
+      font-family: inherit; font-size: 1rem; background: var(--bg); color: var(--ink);
+    }
+    form .btn { margin-top: 18px; }
+    .ideas-box { border-top: 5px solid var(--amber); }
+    .direct { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- FOOTER ---------- */
+    footer { text-align: center; padding: 30px 24px; color: var(--muted); font-size: 0.92rem; border-top: 1px solid var(--line); }
+
+    /* ---------- PHONE SCREEN ---------- */
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      section { padding: 50px 0; }
+      .hero { padding: 60px 0 40px; }
+      .about-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 14px; }
+    }
+
+    /* people who turn off animations in their phone settings */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ MENU ============ -->
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#top">Noorul Huda</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#play">Play</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <h1>Noorul Huda</h1>
+      <p class="role">BS Artificial Intelligence Student</p>
+      <p class="uni">Islamia University of Bahawalpur (IUB)</p>
+      <p class="intro">I build small, useful programs in Python and I am learning to build bigger ones. One project at a time.</p>
+      <div class="buttons">
+        <a class="btn btn-main" href="#contact">Contact me</a>
+        <a class="btn btn-line" href="https://github.com/hudih110-maker" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-line" href="mailto:YOUR_EMAIL@gmail.com">Email me</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap about">
+      <h2>About me</h2>
+      <div class="about-grid">
+        <div>
+          <p>I am a student of Artificial Intelligence at Islamia University. I enjoy turning an idea into a working program, even a small one, and then making it better.</p>
+          <p>Python is my main language. I like solving problems step by step, and I learn best by building real projects.</p>
+          <p>I am looking for internships and teams where I can learn from experienced people and bring fresh ideas.</p>
+        </div>
+        <div class="facts">
+          <h3>Quick facts</h3>
+          <ul>
+            <li>Studying: BS Artificial Intelligence</li>
+            <li>Main language: Python</li>
+            <li>Interested in: internships, teamwork, new ideas</li>
+            <li>Open to: projects and collaboration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" style="padding-top:0">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="lead">What I am good at.</p>
+      <div class="skills">
+        <span>Python</span>
+        <span>Problem solving</span>
+        <span>Logic building</span>
+        <span>Git and GitHub</span>
+        <span>Teamwork</span>
+        <span>Quick learner</span>
+        <span>Working with files and data</span>
+        <span>Self-study</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" style="padding-top:0">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="lead">Things I have built or am building.</p>
+      <div class="cards">
+
+        <div class="card c1">
+          <div class="card-top">
+            <span class="icon">Q</span>
+            <h3>Python Quiz Game</h3>
+          </div>
+          <div class="card-body">
+            <p>A quiz game with register and login, a timer for each question, and questions stored in a file. I am turning it into an Android app.</p>
+            <div class="tags"><span>Python</span><span>Files</span><span>Login system</span></div>
+            <a href="https://github.com/hudih110-maker" target="_blank" rel="noopener">See on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card c2">
+          <div class="card-top">
+            <span class="icon">&lt;/&gt;</span>
+            <h3>This portfolio</h3>
+          </div>
+          <div class="card-body">
+            <p>My personal website, hosted for free on GitHub Pages. It has a contact form and a small game you can play.</p>
+            <div class="tags"><span>Website</span><span>GitHub Pages</span><span>JavaScript game</span></div>
+            <a href="https://github.com/hudih110-maker" target="_blank" rel="noopener">See on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card c3">
+          <div class="card-top">
+            <span class="icon">+</span>
+            <h3>Next project</h3>
+          </div>
+          <div class="card-body">
+            <p>I am planning my next build. If you have an idea you would like to see made, send it to me on WhatsApp.</p>
+            <div class="tags"><span>Coming soon</span><span>Your idea</span></div>
+            <a href="#contact">Share an idea</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEARNING ============ -->
+  <section class="dark" id="learning">
+    <div class="wrap">
+      <h2>What I am learning</h2>
+      <p class="lead">My plan for the next few months.</p>
+      <ul>
+        <li><strong>Machine learning basics</strong><span>How computers learn from data.</span></li>
+        <li><strong>Android apps</strong><span>Taking my quiz game to the Play Store.</span></li>
+        <li><strong>Data structures</strong><span>Writing faster and cleaner code.</span></li>
+        <li><strong>Data analysis with Python</strong><span>Finding answers inside data.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PLAY AGAINST MY CODE ============ -->
+  <section id="play">
+    <div class="wrap">
+      <h2>Play against my code</h2>
+      <p class="lead">A small game written in JavaScript. Pick one and see if you can beat the computer.</p>
+      <div class="game">
+        <strong>Rock, Paper, Scissors</strong>
+        <div class="choices">
+          <button class="btn btn-line" onclick="playGame('Rock')">Rock</button>
+          <button class="btn btn-line" onclick="playGame('Paper')">Paper</button>
+          <button class="btn btn-line" onclick="playGame('Scissors')">Scissors</button>
+        </div>
+        <p id="gameResult">Choose a move to start.</p>
+        <p id="gameScore">You: 0 | Computer: 0</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p class="lead">Send me a message by email, or share a project idea on WhatsApp.</p>
+
+      <div class="contact-grid">
+
+        <!-- Contact form (goes to your email through Formspree) -->
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <h3>Contact me</h3>
+          <p>For internships, work or questions.</p>
+          <label for="c-name">Your name</label>
+          <input id="c-name" type="text" name="name" required>
+          <label for="c-email">Your email</label>
+          <input id="c-email" type="email" name="email" required>
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" rows="5" required></textarea>
+          <button class="btn btn-main" type="submit">Send message</button>
+        </form>
+
+        <!-- Ideas: WhatsApp only -->
+        <div class="ideas-box">
+          <h3>Share an idea</h3>
+          <p>Have a project suggestion? Send it to me on WhatsApp and I might build it.</p>
+          <a class="btn btn-main" href="https://wa.me/92YOUR_NUMBER" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+
+      </div>
+
+      <div class="direct">
+        <a class="btn btn-line" href="mailto:YOUR_EMAIL@gmail.com">Email</a>
+        <a class="btn btn-line" href="https://github.com/hudih110-maker" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Noorul Huda. All rights reserved.
+  </footer>
+
+  <!-- ============ GAME CODE (JavaScript) ============ -->
+  <script>
+    var youScore = 0;
+    var computerScore = 0;
+
+    function playGame(yourChoice) {
+      var options = ["Rock", "Paper", "Scissors"];
+
+      // the computer picks a random number 0, 1 or 2
+      var computerChoice = options[Math.floor(Math.random() * 3)];
+      var message;
+
+      if (yourChoice === computerChoice) {
+        message = "Draw. We both chose " + yourChoice + ".";
+      } else if (
+        (yourChoice === "Rock" && computerChoice === "Scissors") ||
+        (yourChoice === "Paper" && computerChoice === "Rock") ||
+        (yourChoice === "Scissors" && computerChoice === "Paper")
+      ) {
+        youScore = youScore + 1;
+        message = "You win! " + yourChoice + " beats " + computerChoice + ".";
+      } else {
+        computerScore = computerScore + 1;
+        message = "Computer wins. " + computerChoice + " beats " + yourChoice + ".";
+      }
+
+      document.getElementById("gameResult").textContent = message;
+      document.getElementById("gameScore").textContent =
+        "You: " + youScore + " | Computer: " + computerScore;
+    }
+  </script>
+
+</body>
+</html>
