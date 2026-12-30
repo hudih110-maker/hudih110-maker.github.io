@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Noor ul Huda | AI Student and Python Developer</title>
-  <meta name="description" content="Portfolio of Noor ul Huda, BS Artificial Intelligence student at Islamia University (IUB). Python, problem solving and new ideas.">
+  <title>Noorul Huda | AI Student and Python Developer</title>
+  <meta name="description" content="Portfolio of Noorul Huda, BS Artificial Intelligence student at Islamia University (IUB). Python, problem solving and new ideas.">
 
   <!-- Fonts from Google (if they do not load, the page uses Arial) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +42,7 @@
     a { color: var(--accent); }
 
     /* keyboard focus is clearly visible */
-    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    a:focus-visible, button:focus-visible {
       outline: 3px solid var(--amber);
       outline-offset: 2px;
     }
@@ -141,19 +141,10 @@
     #gameScore { color: var(--muted); font-size: 0.95rem; }
 
     /* ---------- CONTACT ---------- */
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
-    form, .ideas-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
-    form h3, .ideas-box h3 { margin-bottom: 4px; font-size: 1.3rem; }
-    form p, .ideas-box p { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
-    label { display: block; font-weight: 700; font-size: 0.9rem; margin-top: 12px; }
-    input, textarea {
-      width: 100%; padding: 11px 12px; margin-top: 5px;
-      border: 1px solid #4a3f6b; border-radius: 8px;
-      font-family: inherit; font-size: 1rem; background: var(--bg); color: var(--ink);
-    }
-    form .btn { margin-top: 18px; }
-    .ideas-box { border-top: 5px solid var(--amber); }
-    .direct { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: start; }
+    .contact-box { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--amber); border-radius: 16px; padding: 26px; }
+    .contact-box h3 { margin-bottom: 4px; font-size: 1.3rem; }
+    .contact-box p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
 
     /* ---------- FOOTER ---------- */
     footer { text-align: center; padding: 30px 24px; color: var(--muted); font-size: 0.92rem; border-top: 1px solid var(--line); }
@@ -194,14 +185,16 @@
   <!-- ============ HERO ============ -->
   <header class="hero" id="top">
     <div class="wrap">
-      <h1>Noor ul Huda</h1>
+      <h1>Noorul Huda</h1>
       <p class="role">BS Artificial Intelligence Student</p>
       <p class="uni">Islamia University of Bahawalpur (IUB)</p>
       <p class="intro">I build small, useful programs in Python and I am learning to build bigger ones. One project at a time.</p>
       <div class="buttons">
-        <a class="btn btn-main" href="#contact">Contact me</a>
+        <!-- Contact me: opens WhatsApp chat directly -->
+        <a class="btn btn-main" href="https://wa.me/923357441883?text=Hello%20Noorul%20Huda%2C%20I%20saw%20your%20portfolio%20website." target="_blank" rel="noopener">Contact me</a>
         <a class="btn btn-line" href="https://github.com/hudih110-maker" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-line" href="mailto:hudih110@gmail.com">Email me</a>
+        <!-- Email me: opens a new email in Gmail -->
+        <a class="btn btn-line" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hudih110@gmail.com&amp;su=Hello%20Noorul%20Huda" target="_blank" rel="noopener">Email me</a>
       </div>
     </div>
   </header>
@@ -272,7 +265,7 @@
             <h3>This portfolio</h3>
           </div>
           <div class="card-body">
-            <p>My personal website, hosted for free on GitHub Pages. It has a contact form and a small game you can play.</p>
+            <p>My personal website, hosted for free on GitHub Pages. It has direct contact buttons and a small game you can play.</p>
             <div class="tags"><span>Website</span><span>GitHub Pages</span><span>JavaScript game</span></div>
             <a href="https://github.com/hudih110-maker" target="_blank" rel="noopener">See on GitHub</a>
           </div>
@@ -286,7 +279,8 @@
           <div class="card-body">
             <p>I am planning my next build. If you have an idea you would like to see made, send it to me on WhatsApp.</p>
             <div class="tags"><span>Coming soon</span><span>Your idea</span></div>
-            <a href="#contact">Share an idea</a>
+            <!-- Share an idea: opens WhatsApp chat directly -->
+            <a href="https://wa.me/923357441883?text=Hello%20Noorul%20Huda%2C%20I%20have%20a%20project%20idea%3A%20" target="_blank" rel="noopener">Share an idea</a>
           </div>
         </div>
 
@@ -330,41 +324,34 @@
   <section id="contact" style="padding-top:0">
     <div class="wrap">
       <h2>Get in touch</h2>
-      <p class="lead">Send me a message by email, or share a project idea on WhatsApp.</p>
+      <p class="lead">Message me on WhatsApp, send me an email, or have a look at my code on GitHub.</p>
 
       <div class="contact-grid">
 
-        <!-- Contact form (goes to your email through Formspree) -->
-        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <h3>Contact me</h3>
-          <p>For internships, work or questions.</p>
-          <label for="c-name">Your name</label>
-          <input id="c-name" type="text" name="name" required>
-          <label for="c-email">Your email</label>
-          <input id="c-email" type="email" name="email" required>
-          <label for="c-msg">Message</label>
-          <textarea id="c-msg" name="message" rows="5" required></textarea>
-          <button class="btn btn-main" type="submit">Send message</button>
-        </form>
-
-        <!-- Ideas: WhatsApp only -->
-        <div class="ideas-box">
-          <h3>Share an idea</h3>
-          <p>Have a project suggestion? Send it to me on WhatsApp and I might build it.</p>
-          <a class="btn btn-main" href="https://wa.me/923357441883" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <div class="contact-box">
+          <h3>WhatsApp</h3>
+          <p>The fastest way to reach me. Share a project idea or ask a question.</p>
+          <a class="btn btn-main" href="https://wa.me/923357441883?text=Hello%20Noorul%20Huda%2C%20I%20saw%20your%20portfolio%20website." target="_blank" rel="noopener">Message on WhatsApp</a>
         </div>
 
-      </div>
+        <div class="contact-box">
+          <h3>Email</h3>
+          <p>For internships, work or longer messages.</p>
+          <a class="btn btn-main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hudih110@gmail.com&amp;su=Hello%20Noorul%20Huda" target="_blank" rel="noopener">Send an email</a>
+        </div>
 
-      <div class="direct">
-        <a class="btn btn-line" href="mailto:hudih110@gmail.com">Email</a>
-        <a class="btn btn-line" href="https://github.com/hudih110-maker" target="_blank" rel="noopener">GitHub</a>
+        <div class="contact-box">
+          <h3>GitHub</h3>
+          <p>See my code and projects.</p>
+          <a class="btn btn-main" href="https://github.com/hudih110-maker" target="_blank" rel="noopener">Open GitHub</a>
+        </div>
+
       </div>
     </div>
   </section>
 
   <footer>
-    &copy; 2026 Noor ul Huda. All rights reserved.
+    &copy; 2026 Noorul Huda. All rights reserved.
   </footer>
 
   <!-- ============ GAME CODE (JavaScript) ============ -->
