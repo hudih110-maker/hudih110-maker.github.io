@@ -42,7 +42,7 @@
     a { color: var(--accent); }
 
     /* keyboard focus is clearly visible */
-    a:focus-visible, button:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
       outline: 3px solid var(--amber);
       outline-offset: 2px;
     }
@@ -141,10 +141,17 @@
     #gameScore { color: var(--muted); font-size: 0.95rem; }
 
     /* ---------- CONTACT ---------- */
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: start; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start; }
     .contact-box { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--amber); border-radius: 16px; padding: 26px; }
     .contact-box h3 { margin-bottom: 4px; font-size: 1.3rem; }
     .contact-box p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    label { display: block; font-weight: 700; font-size: 0.9rem; margin-top: 12px; }
+    input, textarea {
+      width: 100%; padding: 11px 12px; margin-top: 5px;
+      border: 1px solid #4a3f6b; border-radius: 8px;
+      font-family: inherit; font-size: 1rem; background: var(--bg); color: var(--ink);
+    }
+    .contact-box form .btn { margin-top: 18px; }
 
     /* ---------- FOOTER ---------- */
     footer { text-align: center; padding: 30px 24px; color: var(--muted); font-size: 0.92rem; border-top: 1px solid var(--line); }
@@ -279,8 +286,7 @@
           <div class="card-body">
             <p>I am planning my next build. If you have an idea you would like to see made, send it to me on WhatsApp.</p>
             <div class="tags"><span>Coming soon</span><span>Your idea</span></div>
-            <!-- Share an idea: opens WhatsApp chat directly -->
-            <a href="https://wa.me/923357441883?text=Hello%20Noorul%20Huda%2C%20I%20have%20a%20project%20idea%3A%20" target="_blank" rel="noopener">Share an idea</a>
+            <a href="#contact">Share an idea</a>
           </div>
         </div>
 
@@ -324,14 +330,21 @@
   <section id="contact" style="padding-top:0">
     <div class="wrap">
       <h2>Get in touch</h2>
-      <p class="lead">Message me on WhatsApp, send me an email, or have a look at my code on GitHub.</p>
+      <p class="lead">Share a project idea on WhatsApp, send me an email, or have a look at my code on GitHub.</p>
 
       <div class="contact-grid">
 
+        <!-- Share an idea: name and idea go to WhatsApp -->
         <div class="contact-box">
-          <h3>WhatsApp</h3>
-          <p>The fastest way to reach me. Share a project idea or ask a question.</p>
-          <a class="btn btn-main" href="https://wa.me/923357441883?text=Hello%20Noorul%20Huda%2C%20I%20saw%20your%20portfolio%20website." target="_blank" rel="noopener">Message on WhatsApp</a>
+          <h3>Share an idea</h3>
+          <p>Write your name and your idea. It will open in my WhatsApp.</p>
+          <form onsubmit="sendIdea(event)">
+            <label for="i-name">Your name</label>
+            <input id="i-name" type="text" required>
+            <label for="i-idea">Your idea</label>
+            <textarea id="i-idea" rows="4" required></textarea>
+            <button class="btn btn-main" type="submit">Send on WhatsApp</button>
+          </form>
         </div>
 
         <div class="contact-box">
@@ -354,8 +367,22 @@
     &copy; 2026 Noorul Huda. All rights reserved.
   </footer>
 
-  <!-- ============ GAME CODE (JavaScript) ============ -->
+  <!-- ============ JAVASCRIPT ============ -->
   <script>
+    // ---- Share an idea: opens WhatsApp with the name and idea already written ----
+    function sendIdea(event) {
+      event.preventDefault();   // stop the page from reloading
+
+      var name = document.getElementById("i-name").value;
+      var idea = document.getElementById("i-idea").value;
+
+      var text = "Hello Noorul Huda, my name is " + name + ". My project idea: " + idea;
+      var link = "https://wa.me/923357441883?text=" + encodeURIComponent(text);
+
+      window.open(link, "_blank");
+    }
+
+    // ---- Rock Paper Scissors game ----
     var youScore = 0;
     var computerScore = 0;
 
